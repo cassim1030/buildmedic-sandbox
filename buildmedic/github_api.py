@@ -22,3 +22,5 @@ class GitHubAPI:
         return self.call('read_workflow_run','GET',f'/repos/{self.owner}/{self.repo}/actions/runs')
     def run_logs(self, run_id:int):
         return self.call('read_log','GET',f'/repos/{self.owner}/{self.repo}/actions/runs/{run_id}/logs')
+    def run_jobs(self, run_id:int):
+        return self.call('read_workflow_run','GET',f'/repos/{self.owner}/{self.repo}/actions/runs/{run_id}/jobs')
