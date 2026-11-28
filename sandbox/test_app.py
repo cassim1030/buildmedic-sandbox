@@ -1,1 +1,2 @@
-def add(a: int, b: int) -> int:`n    return a + b`n
+def add(a: int, b: int) -> int:
+    return a + b
