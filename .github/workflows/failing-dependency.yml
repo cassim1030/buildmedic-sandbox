@@ -1,8 +1,8 @@
 name: failing-dependency
-on: [push]
+on: [push, pull_request]
 jobs:
   dependency:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python -c "import definitely_missing_package"
+      - run: python sandbox/dependency_app.py
