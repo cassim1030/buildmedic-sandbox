@@ -1,0 +1,4 @@
+{"action":"trigger","run_id":46133918626,"result":"detected"}
+{"action":"classify","category":"dependency","result":"ok"}
+{"action":"disposition","type":"fix_pr","branch":"buildmedic/fix-46133918626","result":"planned"}
+{"action":"ci_result","result":"pending"}
