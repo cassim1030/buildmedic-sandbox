@@ -1,8 +1,8 @@
 name: failing-test
-on: [push]
+on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python -c "assert False, 'intentional demo failure'"
+      - run: python -m unittest sandbox/test_test_app.py
