@@ -1,0 +1,3 @@
+{"action":"trigger","run_id":46133918621,"result":"detected"}
+{"action":"classify","category":"lint","result":"ok"}
+{"action":"disposition","type":"issue","reason":"workflow contains intentional exit 1; maintainer must change workflow","result":"planned"}

@@ -1,0 +1,2 @@
+track = "Developer Workflow"
+summary = "Auditable, unattended diagnosis of sandbox GitHub Actions failures with enforced safety guardrails."
