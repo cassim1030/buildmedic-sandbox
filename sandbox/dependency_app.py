@@ -1,1 +1,7 @@
-import json`n`ndef load_payload(text: str) -> dict:`n    return json.loads(text)`n
+import json
+
+def load_payload(text: str) -> dict:
+    return json.loads(text)
+
+if __name__ == '__main__':
+    print(load_payload('{"status": "ok"}')['status'])
