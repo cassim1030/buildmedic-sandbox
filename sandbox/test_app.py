@@ -1,3 +1,1 @@
-"""Offline test-failure sandbox."""
-def add(a: int, b: int) -> int:
-    return a + b + 1
+def add(a: int, b: int) -> int:`n    return a + b`n
