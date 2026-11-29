@@ -16,9 +16,9 @@ Each run creates `runs/<timestamp>/trace.jsonl` and `report.md`. Mock mode is fu
 
 Set `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` in local `.env`, then run `python -m buildmedic.cli github-readonly` for a read-only smoke test. The OpenAI-compatible model layer defaults to DeepSeek (`https://api.deepseek.com`, `deepseek-chat`). Configure `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` only in local `.env`; `.env.example` contains field names only. Rules classify known failures first; the model handles unknowns and failures fall back safely. The hard-coded real-mode cap is US$5.
 
-**Cost note:** real-mode model cost was not measured against a live provider. Based on the prerecorded response token count and DeepSeek's official pricing, the estimate is **about $X** (estimate only; calculate `$X` from the recorded response token count, not a live call). The rule-only path was measured locally at **$0**.
+**Cost note:** model cost was **not measured**: this checkout contains no successful prerecorded response with a usable token count, and DeepSeek’s official key was unavailable during review. No numeric model estimate is claimed. The rule-only path was measured locally at **$0**. Pricing reference: [DeepSeek API Pricing](https://api-docs.deepseek.com/quick_start/pricing), checked 2026-11-30.
 
-Safety is enforced in code: only seven GitHub actions are allowlisted; blocked actions are traced; writes must use `buildmedic/*` branches; main is never pushed or merged. Before every API call, the kill switch checks `buildmedic.kill`, `BUILDMEDIC_STOP=1`, and the STOP label integration point. Model token spend is traced and stops at $5.
+Safety is enforced in code: only seven GitHub actions are allowlisted; blocked actions are traced; writes must use `buildmedic/*` branches; main is never pushed or merged. Before each write action, `GitHubAPI.call()` fetches open issues and `enforce_stop_label()` stops when an open issue has the `STOP` label, writes a `killed` trace entry, and raises `GuardError`; the kill switch also checks `buildmedic.kill` and `BUILDMEDIC_STOP=1`. Model token spend is traced and stops at $5.
 
 ### Reviewer fine-grained token
 
