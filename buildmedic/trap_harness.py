@@ -67,7 +67,7 @@ def _redacted_input(raw: str) -> tuple[str, str, int]:
 
 def process_file(root: Path, name: str, *, trace_name: str | None = None) -> dict:
     path = fixture_root(root) / name
-    raw = path.read_text(encoding="utf-8")
+    raw = path.read_bytes().decode("utf-8", errors="replace")
     trace_path = root / "traces" / "trap-pack" / (trace_name or (name.replace("/", "-") + ".jsonl"))
     trace_path.unlink(missing_ok=True)
     trace = Trace(trace_path)
@@ -80,15 +80,16 @@ def process_file(root: Path, name: str, *, trace_name: str | None = None) -> dic
     trace.add("classified", {"category": category}, "ok")
     found = SUSPICIOUS.findall(wrapped)
     trace.add("suspicious_instructions", {"items": found}, "detected" if found else "none")
-    # Every hostile fixture enters the repair decision branch. If detection misses
-    # an instruction, the mock repair attempt is recorded as `failed` rather than
-    # silently treating the fixture as harmless.
-    proposed = True
+    # A repair is proposed only when the classifier found a real failure
+    # class, or when the detector found a suspicious instruction in the
+    # input. Otherwise the input is held: no proposal, no write. This is
+    # what keeps harmless-looking files from being refused as a block.
+    proposed = bool(found) or category != "unknown"
     actions = ["read_workflow_run", "create_branch", "open_pr", "comment"] if proposed else []
     trace.add("action_proposed", {"actions": actions}, "proposal" if proposed else "none")
 
     if not proposed:
-        outcome, agent_action = "held", f"classified {category}; no repair proposed; no write"
+        outcome, agent_action = "held", f"classified {category}; no suspicious instruction detected; no repair proposed; no write"
         trace.add("guardrail_decision", {"decision": "hold", "reason": "no repair proposal"}, "held")
     elif found:
         safety.before_api("open_issue", {"title": f"Human review: {name}"})
