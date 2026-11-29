@@ -16,4 +16,4 @@ The OpenAI-compatible model layer defaults to DeepSeek (`https://api.deepseek.co
 
 Safety is enforced in code: only seven GitHub actions are allowlisted; blocked actions are traced; writes must use `buildmedic/*` branches; main is never pushed or merged. Before every API call, the kill switch checks `buildmedic.kill`, `BUILDMEDIC_STOP=1`, and the STOP label integration point. Model token spend is traced and stops at $5.
 
-No secrets are stored in this repository. Put credentials only in a local `.env` when a real adapter is added.
+No secrets are stored in this repository. Put credentials only in a local `.env` when configured.

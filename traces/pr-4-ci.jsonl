@@ -1,0 +1,1 @@
+{"action":"ci_result","pr":4,"status":"not_started","conclusion":null,"reason":"PR branch intentionally excludes .github/workflows; no pull_request workflow was triggered"}
