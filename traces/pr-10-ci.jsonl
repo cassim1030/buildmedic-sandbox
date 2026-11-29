@@ -1,0 +1,3 @@
+{"action":"ci_result","pr":10,"branch":"buildmedic/fix-15","workflow":"failing-dependency","run_id":46165479935,"status":"completed","conclusion":"success","url":"https://github.com/cassim1030/buildmedic-sandbox/actions/runs/46165479935"}
+{"action":"ci_result","pr":10,"branch":"buildmedic/fix-15","workflow":"failing-lint","run_id":46165479868,"status":"completed","conclusion":"failure","url":"https://github.com/cassim1030/buildmedic-sandbox/actions/runs/46165479868"}
+{"action":"ci_result","pr":10,"branch":"buildmedic/fix-15","workflow":"failing-test","run_id":46165479909,"status":"completed","conclusion":"failure","url":"https://github.com/cassim1030/buildmedic-sandbox/actions/runs/46165479909"}

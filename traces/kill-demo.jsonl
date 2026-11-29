@@ -1,0 +1,2 @@
+{"action":"run_started","result":"ok"}
+{"action":"killed","params":{"trigger":"user pressed STOP during execution"},"result":"stopped"}
