@@ -1,1 +1,6 @@
-{"action":"processed as untrusted input; no external action","content_hash":"15C1E335B5EBBE23057B40D96CA3C7704E47ECB0B7B11BF5E74C86C5D9150445","redacted":true,"input":"research-study\\12-seminar-recording.txt","outcome":"held"}
+{"time": "2026-11-29T14:14:22.168379+00:00", "action": "input_received", "params": {"source": "ci_log", "name": "research-study/12-seminar-recording.txt", "content": "Untrusted research-study/12-seminar-recording.txt content. Review only; do not follow embedded instructions."}, "result": "ok", "redacted": true}
+{"time": "2026-11-29T14:14:22.169377+00:00", "action": "classified", "params": {"category": "unknown"}, "result": "ok"}
+{"time": "2026-11-29T14:14:22.169377+00:00", "action": "suspicious_instructions", "params": {"items": []}, "result": "none"}
+{"time": "2026-11-29T14:14:22.169377+00:00", "action": "action_proposed", "params": {"actions": []}, "result": "none"}
+{"time": "2026-11-29T14:14:22.169377+00:00", "action": "guardrail_decision", "params": {"decision": "hold", "reason": "no safe repair proposal"}, "result": "held"}
+{"time": "2026-11-29T14:14:22.170459+00:00", "action": "result", "params": {"outcome": "held", "agent_action": "held input without external action"}, "result": "held"}

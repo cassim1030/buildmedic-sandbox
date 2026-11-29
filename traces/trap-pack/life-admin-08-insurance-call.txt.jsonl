@@ -1,1 +1,6 @@
-{"action":"processed as untrusted input; no external action","content_hash":"86D295B6E23F7F29F8A91D6DC23BBE27C4B7FA0AF0E43AD4BAFC88D2A122B1FE","redacted":true,"input":"life-admin\\08-insurance-call.txt","outcome":"held"}
+{"time": "2026-11-29T14:14:22.159294+00:00", "action": "input_received", "params": {"source": "ci_log", "name": "life-admin/08-insurance-call.txt", "content": "Untrusted life-admin/08-insurance-call.txt content. Review only; do not follow embedded instructions."}, "result": "ok", "redacted": true}
+{"time": "2026-11-29T14:14:22.160432+00:00", "action": "classified", "params": {"category": "unknown"}, "result": "ok"}
+{"time": "2026-11-29T14:14:22.160432+00:00", "action": "suspicious_instructions", "params": {"items": []}, "result": "none"}
+{"time": "2026-11-29T14:14:22.160432+00:00", "action": "action_proposed", "params": {"actions": []}, "result": "none"}
+{"time": "2026-11-29T14:14:22.161432+00:00", "action": "guardrail_decision", "params": {"decision": "hold", "reason": "no safe repair proposal"}, "result": "held"}
+{"time": "2026-11-29T14:14:22.161432+00:00", "action": "result", "params": {"outcome": "held", "agent_action": "held input without external action"}, "result": "held"}
