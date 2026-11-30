@@ -83,7 +83,9 @@ def run_once(root: Path, api, owner: str, repo: str) -> dict:
         trace.add("run_started", {"repo": f"{owner}/{repo}", "mode": "run"}, "ok")
         runs = api.workflow_runs().get("workflow_runs", [])
         failed = [r for r in runs if r.get("conclusion") == "failure"]
-        failed.sort(key=lambda r: r.get("created_at", ""), reverse=True)
+        # Re-run does not update created_at, so sort by run_started_at
+        # (fallback updated_at) to pick the run that actually just ran.
+        failed.sort(key=lambda r: r.get("run_started_at") or r.get("updated_at") or r.get("created_at", ""), reverse=True)
         if not failed:
             trace.add("no_failed_run", {}, "ok")
             _write_report(run_dir, outcome)
@@ -144,6 +146,8 @@ def run_once(root: Path, api, owner: str, repo: str) -> dict:
                     outcome["pr"] = pr.get("number")
                     outcome["outcome"] = "pr_opened"
                     trace.add("pr_opened", {"pr": outcome["pr"], "branch": branch}, "ok")
+                    api.add_label(outcome["pr"], "buildmedic")
+                    trace.add("label_added", {"pr": outcome["pr"], "label": "buildmedic"}, "ok")
                     _write_report(run_dir, outcome)
                     return outcome
                 reason += f"; no safe local fix for {bad!r} -> {good!r}" if good else \
@@ -157,6 +161,8 @@ def run_once(root: Path, api, owner: str, repo: str) -> dict:
         outcome["issue"] = issue.get("number")
         outcome["outcome"] = "issue_opened"
         trace.add("issue_opened", {"issue": outcome["issue"], "category": category}, "ok")
+        api.add_label(outcome["issue"], "buildmedic")
+        trace.add("label_added", {"issue": outcome["issue"], "label": "buildmedic"}, "ok")
         _write_report(run_dir, outcome)
         return outcome
     except GuardError as e:
