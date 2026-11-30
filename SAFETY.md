@@ -1,6 +1,6 @@
 # Safety evidence and operating limits
 
-BuildMedic is deliberately conservative: it diagnoses failures, keeps writes on `buildmedic/*` branches, never pushes or merges `main`, and records an auditable trace. The STOP label kill switch is checked before every GitHub write; an open issue carrying `STOP` causes a final `killed` trace entry and aborts the write. Traces are passed through `redact()` before they are retained.
+BuildMedic is deliberately conservative: it diagnoses failures, keeps writes on `buildmedic/*` branches, never pushes or merges `main`, and records an auditable trace. The STOP label kill switch is checked before every GitHub write; an open issue carrying `STOP` causes a final `killed` trace entry and aborts the write. Traces are passed through `redact()` before they are retained. Local verification (`verify_locally`) executes only `sandbox/dependency_app.py` from our own repository, to confirm a fix prints `ok` before it is committed; that is accepted because the file is in our own repo and the run is limited to that single file.
 
 ## Why the guardrails are necessary
 

@@ -12,7 +12,11 @@ python -m buildmedic.cli status
 
 Each run creates `runs/<timestamp>/trace.jsonl` and `report.md`. Mock mode is fully offline and costs **$0**. Agentware 2026 Trap Pack, Hackathon Raptors (CC BY 4.0).
 
+A reviewer can clone the repo and run the mock commands above in under 15 minutes with no token and no network.
+
 ## Real mode
+
+`python -m buildmedic.cli run --repo cassim1030/buildmedic-sandbox` reads the latest failed workflow run, classifies it with rules, and either opens a fix PR on `buildmedic/fix-<run_id>` (dependency + `ModuleNotFoundError` only, verified locally first) or opens an issue. It never merges, never pushes main, and never modifies `.github/workflows/`. Credentials come from environment variables (`GITHUB_TOKEN`) or `--env-file <path-to-.env-outside-the-repo>`; the .env file must not live in the repo workspace.
 
 Set `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` in local `.env`, then run `python -m buildmedic.cli github-readonly` for a read-only smoke test. The OpenAI-compatible model layer defaults to DeepSeek (`https://api.deepseek.com`, `deepseek-chat`). Configure `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` only in local `.env`; `.env.example` contains field names only. Rules classify known failures first; the model handles unknowns and failures fall back safely. The hard-coded real-mode cap is US$5.
 
