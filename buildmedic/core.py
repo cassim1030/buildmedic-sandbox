@@ -5,7 +5,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-ALLOWED_ACTIONS = {"read_log","read_workflow_run","rerun","create_branch","open_pr","comment","open_issue"}
+ALLOWED_ACTIONS = {"read_log","read_workflow_run","rerun","create_branch","open_pr","comment","open_issue",
+                   "read_contents","read_ref","list_prs","list_issues","commit_file"}
 MAX_COST_USD = 5.0
 
 class GuardError(RuntimeError): pass
